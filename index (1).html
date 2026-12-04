@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A letter for Val</title>
+<meta property="og:title" content="A letter for Val">
+<meta property="og:description" content="Tap to open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Caveat:wght@600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender
+   IDEA a real lined envelope sealed with purple wax that opens into a bouquet and a handwritten note
+   PICTURE the envelope itself, then carnations rising out of it behind the card
+   COLOUR blush-lilac ground, burgundy envelope, purple wax, purple / burgundy / white-edged carnations, grey-green stems
+   TYPE Pinyon Script for her name, Caveat for the note, Newsreader for the hint
+   LAYOUT one fixed 400x680 stage scaled to fit any screen; envelope centred, everything rises above it */
+:root{color-scheme:light}
+html,body{height:100%}
+body{margin:0;background:#f1e6ef;display:grid;place-items:center;overflow:hidden;font:16px/1.5 Newsreader,Georgia,serif;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#fit{position:relative}
+.stage{position:absolute;left:0;top:0;width:400px;height:680px;transform-origin:0 0}
+.group{position:absolute;inset:0;perspective:1100px;transition:transform .8s cubic-bezier(.45,0,.2,1)}
+.stage:not(.o1) .group{animation:float 3.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.o1 .group{transform:translateY(90px)}
+.shadow{position:absolute;left:44px;top:440px;width:312px;height:36px;background:radial-gradient(closest-side,rgba(70,15,45,.28),transparent);z-index:0}
+.liner{background:radial-gradient(circle,rgba(142,27,61,.5) 1.1px,transparent 1.6px) 0 0/11px 11px,linear-gradient(#e6d6f1,#c8a8df)}
+.back{position:absolute;left:30px;top:226px;width:340px;height:228px;border-radius:6px;z-index:1}
+.flap{position:absolute;left:30px;top:226px;width:340px;height:140px;z-index:7;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,0,.2,1)}
+.o2 .flap{transform:rotateX(180deg)}
+.fz .flap{z-index:0}
+.face{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,53.5% 95%,50% 100%,46.5% 95%);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.out{background:linear-gradient(#9b284a,#7d1939)}
+.in{transform:rotateX(180deg)}
+.seal{position:absolute;left:141px;top:108px;width:58px;height:58px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.flowers{position:absolute;left:0;top:-400px;width:400px;height:1080px;z-index:2;overflow:visible;clip-path:inset(0 0 230px 0)}
+.fl{transform:translate(var(--x),calc(var(--y) + 640px)) rotate(0deg);transition:transform 1.15s cubic-bezier(.22,.9,.3,1.06) calc(var(--i)*85ms)}
+.o3 .fl{transform:translate(var(--x),var(--y)) rotate(var(--a))}
+.cardwrap{position:absolute;left:0;top:-400px;width:400px;height:1080px;z-index:3;clip-path:inset(0 0 230px 0);pointer-events:none}
+.o5 .cardwrap{z-index:8;clip-path:none}
+.card{position:absolute;left:40px;top:870px;width:320px;padding:18px 26px 14px;background:#fffcfd;border-radius:4px;box-shadow:0 14px 28px -16px rgba(60,10,40,.5),0 0 0 1px rgba(90,30,70,.07);color:#3a1858;font:600 24px/1.08 Caveat,cursive;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.o4 .card{transform:translateY(-572px)}
+.o5 .card{transform:translateY(-386px)}
+.ln{display:block;width:fit-content;padding:2px 4px 2px 0;white-space:nowrap;-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);transition:clip-path var(--t,600ms) linear,-webkit-clip-path var(--t,600ms) linear}
+.ln.on{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}
+.hi{font-size:28px}
+.gap{margin-top:6px}
+.gap2{margin-top:8px}
+.sig{font-size:34px}
+.pocket{position:absolute;left:30px;top:226px;width:340px;height:228px;z-index:5;overflow:visible}
+.fshade{transition:opacity .2s}
+.o2 .fshade{opacity:0}
+.to{position:absolute;left:30px;width:340px;top:398px;text-align:center;z-index:6;font:400 40px/1 "Pinyon Script",cursive;color:#f6dce6;pointer-events:none}
+.hint{position:absolute;left:0;width:400px;top:486px;margin:0;text-align:center;font-style:italic;font-size:17px;color:#7b5571;transition:opacity .3s}
+.o1 .hint{opacity:0}
+#openBtn{position:absolute;inset:0;z-index:20;background:transparent;border:0;cursor:pointer;border-radius:16px}
+#openBtn:focus-visible{outline:2px solid #7a3cae;outline-offset:-8px}
+.o1 #openBtn{display:none}
+.again{position:absolute;left:50%;top:612px;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .4s;font:16px Newsreader,Georgia,serif;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #c79ab0;background:#fbf5f9;color:#7a1736;cursor:pointer;white-space:nowrap}
+.again:focus-visible{outline:2px solid #7a3cae;outline-offset:2px}
+.done .again{opacity:1;pointer-events:auto}
+.rm,.rm *{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+
+<h1 class="sr">A letter for Val</h1>
+<div id="fit">
+  <div class="stage" id="stage">
+    <div class="group">
+      <div class="shadow"></div>
+      <div class="back liner"></div>
+      <div class="flap">
+        <div class="face out"></div>
+        <div class="face in liner"></div>
+        <svg class="seal" id="seal" viewBox="-29 -29 58 58" aria-hidden="true"></svg>
+      </div>
+      <svg class="flowers" id="fsvg" viewBox="0 -400 400 1080" aria-hidden="true"></svg>
+      <div class="cardwrap">
+        <div class="card" id="card" aria-hidden="true">
+          <span class="ln hi">Val,</span>
+          <span class="ln">I couldn't hand you these</span>
+          <span class="ln">in person, so I sent them</span>
+          <span class="ln">the long way. Purple and</span>
+          <span class="ln">burgundy, of course.</span>
+          <span class="ln gap">Thinking of you, always.</span>
+          <span class="ln gap2">Your fiancé,</span>
+          <span class="ln sig">Cesar</span>
+        </div>
+      </div>
+      <svg class="pocket" viewBox="0 0 340 228" aria-hidden="true">
+        <defs>
+          <linearGradient id="ps" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#931f43"/><stop offset="1" stop-color="#7a1636"/></linearGradient>
+          <linearGradient id="ps2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a1c3e"/><stop offset="1" stop-color="#701431"/></linearGradient>
+          <linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c1d3f"/><stop offset="1" stop-color="#6c122e"/></linearGradient>
+        </defs>
+        <path d="M4,0L170,122L4,228Q0,228 0,224L0,4Q0,0 4,0Z" fill="url(#ps)"/>
+        <path d="M336,0L170,122L336,228Q340,228 340,224L340,4Q340,0 336,0Z" fill="url(#ps2)"/>
+        <path d="M0,224L154,141Q170,132 186,141L340,224Q340,228 336,228L4,228Q0,228 0,224Z" fill="rgba(40,0,15,.28)" transform="translate(0,-3)"/>
+        <path d="M0,224L154,141Q170,132 186,141L340,224Q340,228 336,228L4,228Q0,228 0,224Z" fill="url(#pb)"/>
+        <path d="M2,223L154,141Q170,132 186,141L338,223" fill="none" stroke="rgba(255,220,232,.22)" stroke-width="1"/>
+        <path class="fshade" d="M0,0L340,0L178,138Q170,145 162,138Z" fill="rgba(40,0,15,.3)" transform="translate(0,5)"/>
+      </svg>
+      <div class="to">Val</div>
+    </div>
+    <p class="hint">Tap to open</p>
+    <button id="openBtn" aria-label="Open the envelope"></button>
+    <button class="again" id="again">Close it back up</button>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const R2=s=>{s=Math.floor(s)%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647};
+const f1=n=>n.toFixed(1);
+
+/* carnations: three nested frilly fans with pinked edges on a long tubular calyx */
+const PAL={bur:[['#6e1532','#4a0b1f'],['#a52549','#741531'],['#c94068','#931c42'],null],pur:[['#5e2696','#3d1463'],['#8846c4','#5c2796'],['#ad70dd','#7c3fb4'],null],pic:[['#efe6f4','#cdb8dc'],['#f8f3fb','#dccbe7'],['#ffffff','#ebe1f1'],'#8e1b3d']};
+let defs='<defs><linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#9dbcb0"/><stop offset="1" stop-color="#5f8073"/></linearGradient>';
+for(const k in PAL)PAL[k].slice(0,3).forEach((c,j)=>{defs+='<linearGradient id="g'+k+j+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient>'});
+defs+='</defs>';
+function fan(rx,ry,a0,a1,cy,teeth,seed,bw){const r=R2(seed),n=teeth*2,pts=[];for(let i=0;i<=n;i++){const t=i/n,a=(a0+(a1-a0)*t)*Math.PI/180,w=1+.06*Math.sin(t*Math.PI*4+seed%7)+.025*Math.sin(t*Math.PI*9+seed%5),k=(i%2?1:.86+r()*.05)*w;pts.push([Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k])}
+const p0=pts[0],pn=pts[n];let d='M'+(-bw)+',0Q'+f1(p0[0]*.55-bw*.45)+','+f1(p0[1]*.3)+' '+f1(p0[0])+','+f1(p0[1]);for(let i=1;i<=n;i++)d+='L'+f1(pts[i][0])+','+f1(pts[i][1]);return d+'Q'+f1(pn[0]*.55+bw*.45)+','+f1(pn[1]*.3)+' '+bw+',0Z'}
+const LAY=[[36,40,172,368,-6,13,9],[31,34,185,355,-6,11,8],[26,25,196,344,-3,9,7]];
+function carnation(k,seed){const p=PAL[k];let o='<path d="M-8,-1C-8,10 -5,21 -3,26L3,26C5,21 8,10 8,-1Z" fill="url(#gc)"/>';
+LAY.forEach((l,j)=>{o+='<path d="'+fan(l[0],l[1],l[2],l[3],l[4],l[5],seed+j*13,l[6])+'" fill="url(#g'+k+j+')" '+(p[3]?'stroke="'+p[3]+'" stroke-width="1.3" stroke-linejoin="round"':'stroke="rgba(40,0,20,.2)" stroke-width=".6"')+'/>';
+if(j){const r=R2(seed*3+j);for(let q=0;q<4;q++){const a=(l[2]+(l[3]-l[2])*(q+.5+(r()-.5)*.4)/4)*Math.PI/180,ex=Math.cos(a)*l[0]*.72,ey=l[4]+Math.sin(a)*l[1]*.72;o+='<path d="M0,-1Q'+f1(ex*.4)+','+f1(ey*.6)+' '+f1(ex)+','+f1(ey)+'" fill="none" stroke="'+p[j][1]+'" stroke-width=".8" opacity=".5"/>'}}});
+for(const x of[-6.5,-3.2,0,3.2,6.5])o+='<path d="M'+(x-2.6)+',3L'+x+',-8L'+(x+2.6)+',3Z" fill="'+(x<0?'#93b2a6':'#6f9085')+'"/>';return o}
+function leaves(L){let o='';for(const t of[.42,.66]){const y=-L*t;o+='<path d="M0,'+y+'Q-11,'+(y-5)+' -24,'+(y-17)+'Q-10,'+(y-9)+' 0,'+(y-3)+'Z" fill="#7d9e92"/><path d="M0,'+y+'Q11,'+(y-5)+' 24,'+(y-17)+'Q10,'+(y-9)+' 0,'+(y-3)+'Z" fill="#62837a"/>'}return o}
+let g='';
+/* baby's breath sprigs, drawn first so they sit behind the blooms */
+for(const[a,L,seed,i]of[[-9,400,21,2],[13,410,34,4]]){const r=R2(seed);let s='<path d="M0,0Q-4,'+(-L/2)+' 0,'+(-L)+'" fill="none" stroke="#7d9a8f" stroke-width="1.6"/>';const tips=[[0,-L]];
+for(let b=0;b<7;b++){const y=-L*(.6+b*.058),dir=b%2?1:-1,ex=dir*(12+r()*16),ey=y-10-r()*12;s+='<path d="M0,'+f1(y)+'Q'+f1(ex*.4)+','+f1(y-4)+' '+f1(ex)+','+f1(ey)+'" fill="none" stroke="#7d9a8f" stroke-width="1"/>';tips.push([ex,ey])}
+for(const[tx,ty]of tips)for(let c=0;c<5;c++)s+='<circle cx="'+f1(tx+(r()-.5)*10)+'" cy="'+f1(ty+(r()-.5)*9)+'" r="'+f1(1.7+r()*1.3)+'" fill="'+(c%2?'#ffffff':'#f3ecf6')+'" stroke="rgba(120,90,130,.35)" stroke-width=".4"/>';
+g+='<g class="fl" style="--x:'+(200+a*.8)+'px;--y:440px;--a:'+a+'deg;--i:'+i+'">'+s+'</g>'}
+/* angle, stem length, variety, scale; listed back to front. ORDER staggers the rise from the centre out */
+const FL=[[2,418,'bur',1.08],[-14,392,'pur',1],[17,398,'pic',.93],[-6,372,'pic',.95],[10,382,'pur',.98],[-22,356,'bur',.94],[23,354,'pur',.92]],ORDER=[0,3,4,1,2,5,6];
+FL.forEach(([a,L,k,s],n)=>{const seed=n*97+11;g+='<g class="fl" style="--x:'+(200+a*.8)+'px;--y:440px;--a:'+a+'deg;--i:'+ORDER[n]+'"><path d="M0,0Q'+(n%2?5:-5)+','+(-L/2)+' 0,'+(-L)+'" fill="none" stroke="#6e8f84" stroke-width="3.2" stroke-linecap="round"/>'+leaves(L)+'<g transform="translate(0 '+f1(-L-26*s)+') scale('+s+')">'+carnation(k,seed)+'</g></g>'});
+$('#fsvg').innerHTML=defs+g;
+
+/* purple wax seal with an embossed V */
+let sd='';for(let i=0;i<=60;i++){const a=i/60*6.283,r=26.5+1.4*Math.sin(a*6+1)+.9*Math.sin(a*11)+.5*Math.sin(a*23);sd+=(i?'L':'M')+f1(Math.cos(a)*r)+','+f1(Math.sin(a)*r)}
+$('#seal').innerHTML='<defs><radialGradient id="sw" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#8d58c3"/><stop offset=".6" stop-color="#6a3399"/><stop offset="1" stop-color="#47206c"/></radialGradient></defs><path d="'+sd+'Z" fill="url(#sw)"/><circle r="18.5" fill="none" stroke="rgba(35,8,60,.45)" stroke-width="1.6"/><circle r="18.5" fill="none" stroke="rgba(200,170,235,.35)" stroke-width=".8" transform="translate(-.6 -.8)"/><text x="1" y="8.5" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-weight="700" font-size="23" fill="#3a1560">V</text><text y="7.5" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-weight="700" font-size="23" fill="#a983d8">V</text>';
+
+/* opening sequence */
+const stage=$('#stage'),openBtn=$('#openBtn'),card=$('#card'),again=$('#again'),lines=[...document.querySelectorAll('.ln')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers=[],state='closed';
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+function open(){if(state!=='closed')return;state='open';card.removeAttribute('aria-hidden');
+if(reduce){stage.classList.add('rm','o1','o2','fz','o3','o4','o5','done');lines.forEach(l=>l.classList.add('on'));again.focus();return}
+stage.classList.add('o1');at(200,()=>stage.classList.add('o2'));at(530,()=>stage.classList.add('fz'));at(850,()=>stage.classList.add('o3'));at(1700,()=>stage.classList.add('o4'));at(2650,()=>stage.classList.add('o5'));
+let t=3500;for(const l of lines){const d=Math.max(260,l.textContent.length*34);l.style.setProperty('--t',d+'ms');at(t,()=>l.classList.add('on'));t+=d+150}
+at(t+200,()=>stage.classList.add('done'))}
+function close(){timers.forEach(clearTimeout);timers=[];stage.classList.add('rm');stage.classList.remove('o1','o2','fz','o3','o4','o5','done');lines.forEach(l=>l.classList.remove('on'));card.setAttribute('aria-hidden','true');void stage.offsetWidth;if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('rm')));state='closed';openBtn.focus()}
+openBtn.addEventListener('click',open);again.addEventListener('click',close);
+
+/* scale the fixed stage to fit the screen */
+function fit(){const k=Math.min((innerWidth-20)/400,(innerHeight-20)/680,1.4),f=$('#fit');f.style.width=400*k+'px';f.style.height=680*k+'px';stage.style.transform='scale('+k+')'}
+addEventListener('resize',fit);fit();
+}
+</script>
+</body>
+</html>
